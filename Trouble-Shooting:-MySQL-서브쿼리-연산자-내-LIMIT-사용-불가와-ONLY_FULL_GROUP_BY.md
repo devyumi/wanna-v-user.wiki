@@ -43,8 +43,8 @@ Error Code: 1235. This version of MySQL doesn't yet support 'LIMIT & IN/ALL/ANY/
 
 **MySQL 공식 문서에서도 서브쿼리 내 LIMIT을 사용할 수 없다고 명시하고 있다.**
 
-<img src="https://github.com/user-attachments/assets/cdb6e62f-b343-4a1e-8909-d5c9efbb6533" width="600">
-<img src="https://github.com/user-attachments/assets/bd4c5bcc-d50e-4bbf-8cab-4ae0f4ab1bc2" width="600">
+<img src="https://github.com/user-attachments/assets/cdb6e62f-b343-4a1e-8909-d5c9efbb6533" width="900">
+<img src="https://github.com/user-attachments/assets/bd4c5bcc-d50e-4bbf-8cab-4ae0f4ab1bc2" width="900">
 
 <br><br>
 
@@ -109,8 +109,8 @@ GROUP BY 부서;
 
 따라서 `GROUP BY`를 사용할 경우 `SELECT` 할 수 있는 컬럼은 `GROUP BY`에 속한 컬럼과 집계 함수로 한정된다는 것을 알 수 있다.
 
-<img src="https://github.com/user-attachments/assets/1c7584ff-44f8-4d6e-8ffe-900785fa9537" width="600">
-<img src="https://github.com/user-attachments/assets/1b9d4516-c298-4fab-ab58-d58ecebb99d1" width="600">
+<img src="https://github.com/user-attachments/assets/1c7584ff-44f8-4d6e-8ffe-900785fa9537" width="900">
+<img src="https://github.com/user-attachments/assets/1b9d4516-c298-4fab-ab58-d58ecebb99d1" width="900">
 
 <br><br>
 ## 해결
@@ -132,7 +132,7 @@ GROUP BY u.username, u.profile, u.point, ugl.grade;
 
 [결과]
 
-<img src="https://github.com/user-attachments/assets/96eefce3-0956-4b46-8675-8b1fc7221b21" width="550">
+<img src="https://github.com/user-attachments/assets/96eefce3-0956-4b46-8675-8b1fc7221b21" width="600">
 
 <br><br>
 
