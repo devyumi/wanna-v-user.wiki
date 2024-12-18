@@ -6,7 +6,7 @@
 ## 문제 발생 ①: 서브쿼리 내 LIMIT 사용 불가
 마이페이지에 필요한 데이터(`닉네임`, `프로필사진`, `포인트`, `회원등급`, `리뷰 개수`, `쿠폰 개수`)를 조회하기 위해 다음과 같이 쿼리를 작성했다.
 
-이때 `회원등급`의 경우, `UserGradeLog` 테이블에서 생성일 기준 가장 최신의 row 1개만을 추출해야 하기 때문에 Where 절 서브쿼리에 `LIMIT` 문법을 사용하였다.
+이때 `회원등급`의 경우, `UserGradeLog` 테이블에서 생성일 기준 가장 최신의 row 1개만을 추출해야 하기 때문에 `WHERE` 절 서브쿼리에 `LIMIT` 문법을 사용하였다.
 
 그 결과, 1235 오류가 발생하였다.
 
@@ -75,9 +75,10 @@ Error Code: 1140. In aggregated query without GROUP BY, expression #4 of SELECT 
 <br>
 
 ## 원인
-MySQL 공식 문서에서는 다음과 같이 설명한다.
+MySQL 공식 문서에서는 `ONLY_FULL_GROUP_BY`를 다음과 같이 정의하였다.
 ```
-MySQL은 ONLY_FULL_GROUP_BY 모드가 활성화된 상태에서 GROUP BY절에 포함되지 않은 컬럼을 SELECT 절에 포함하면 어떤 값을 반환해야 하는지 판단할 수 없다.
+(한국어로 의역함)
+ONLY_FULL_GROUP_BY란 SELECT, HABING, ORDER BY절에 포함된 컬럼이 GROUP BY절에 없거나 기능적으로 종속되지 않은 비집계 열을 참조하는 쿼리를 거부하는 것을 뜻한다.
 ```
 <br>
 이 의미를 이해하기 위해 다음 예시를 준비했다.
@@ -105,7 +106,7 @@ GROUP BY 부서;
 
 <br>
 
-이처럼 SQL문을 실행하면 영업 부서의 이름에 `김나나`와 `박나나` 중 어떤 값을 반환해야 하는지 MySQL을 알 수 없게 된다.
+이처럼 `ONLY_FULL_GROUP_BY` 모드가 활성화된 상태에서 SQL문을 실행하면 영업 부서의 이름에 `김나나`와 `박나나` 중 어떤 값을 반환해야 하는지 MySQL을 알 수 없게 된다.
 
 따라서 `GROUP BY`를 사용할 경우 `SELECT` 할 수 있는 컬럼은 `GROUP BY`에 속한 컬럼과 집계 함수로 한정된다는 것을 알 수 있다.
 
