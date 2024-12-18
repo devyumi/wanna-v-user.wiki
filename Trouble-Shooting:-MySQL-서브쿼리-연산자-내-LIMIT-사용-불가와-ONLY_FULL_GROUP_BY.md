@@ -95,7 +95,7 @@ ONLY_FULL_GROUP_BY란 SELECT, HABING, ORDER BY절에 포함된 컬럼이 GROUP B
 -- Query
 SELECT department, name
 FROM Employees
-GROUP BY 부서;
+GROUP BY department;
 ```
 
 [결과값]
